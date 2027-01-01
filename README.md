@@ -1,6 +1,14 @@
 # MSN3898
 
-A nostalgic MSN Messenger clone that runs in the browser. Contact list, conversation windows, nudges, winks, stickers, emoticons, sounds, games and a PWA manifest, drawn in the old Windows Live Messenger style.
+A nostalgic MSN Messenger clone that runs in the browser: contact list, conversation windows, nudges, winks, stickers, emoticons, sounds, games and a PWA manifest, drawn in the old Windows Live Messenger style.
+
+![A wink landing in a conversation](docs/wink.png)
+
+![The sign-in screen](docs/sign-in.png)
+
+![The contact list](docs/contacts.png)
+
+![A conversation window](docs/conversation.png)
 
 ## Demo mode
 
