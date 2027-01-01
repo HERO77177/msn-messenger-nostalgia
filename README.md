@@ -2,7 +2,7 @@
 
 Live demo: https://msn3898.challenger-hero.workers.dev/
 
-A nostalgic MSN Messenger clone that runs in the browser, with one rule behind it: nothing is stored on a server. There is no database to pay for and nothing to run. Contacts, chats, settings, photos and winks live in the visitor's own browser storage, so there is no account, no sign-up, and nothing you write is kept anywhere but your own device.
+A nostalgic MSN Messenger clone that runs in the browser: the contact list, the conversation windows, nudges, winks, stickers, emoticons, sounds and games. Nothing is stored on a server, there is no database to pay for and nothing to run.
 
 <table>
   <tr>
@@ -16,17 +16,6 @@ A nostalgic MSN Messenger clone that runs in the browser, with one rule behind i
 ## What it is
 
 MSN3898 is the MSN Messenger window, rebuilt for the browser. HTML, CSS and JavaScript, no build step and no framework: serve the folder and it runs. The winks, status icons, brand art and sounds are plain files under `assets/`.
-
-## Privacy: what stays on the device
-
-There is no backend behind this app. No server, no database, no account, and nothing about how you use it is stored on anyone else's machine. Contacts, conversations, settings and unread counts live in localStorage; photos, voice clips and stickers live in IndexedDB. The e-mail address and password on the sign-in screen are not checked and not stored either: the app takes the part before the @ as a display name, clears the password box, and keeps the address only as a label for the profile on that device. Clearing the site data removes everything, and the "Reset demo data" button does the same thing.
-
-Two things the app sends out, and only when you ask for them:
-
-- **A search in Games.** The text you search for goes to Wikipedia (en.wikipedia.org) as a query, because that is where the results come from.
-- **The browser inside Games.** A web address you type there is loaded in a frame, and the quick links open Wikipedia, OpenStreetMap, Archive.org or Google.
-
-Online mode is the only other part that talks to a network. It needs someone to put their own Supabase project in `config.js`, and it is off in the copy that ships.
 
 ## What is in it
 
@@ -91,5 +80,11 @@ privacy.html          privacy page
 assets/               brand art, status icons, sounds and winks
 docs/                 the screenshots in this README
 ```
+
+## What this is, plainly
+
+There is no backend behind it. Nothing runs on a server, there is nothing to pay for, and everything the app holds lives in your own browser.
+
+It is just for fun, and for the nostalgia: for the generation that grew up on MSN in the eighties and nineties, with memories attached to that little window and its sounds. I hope it is an enjoyable experience.
 
 Made by @engdrgad
