@@ -1,6 +1,6 @@
 # MSN3898
 
-Live demo: https://msn3898.pages.dev/
+Live demo: https://msn3898.challenger-hero.workers.dev/
 
 A nostalgic MSN Messenger clone that runs in the browser: the contact list, the conversation windows, nudges, winks, stickers, emoticons, sounds and games. Nothing is stored on a server, there is no database to pay for and nothing to run.
 
