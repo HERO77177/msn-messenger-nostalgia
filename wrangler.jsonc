@@ -8,3 +8,4 @@
     "not_found_handling": "none"
   }
 }
+// Deploys to the msn3898 Worker through Workers Builds on every push to main.
