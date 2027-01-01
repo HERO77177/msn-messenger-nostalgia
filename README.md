@@ -2,7 +2,7 @@
 
 Live demo: https://msn3898.challenger-hero.workers.dev/
 
-A nostalgic MSN Messenger clone that runs in the browser. The contact list, the conversation windows, nudges, winks, stickers, emoticons, sounds and games, rebuilt as a static site that runs on its own in demo mode and can talk to Supabase when you give it a project.
+A nostalgic MSN Messenger clone that runs in the browser, with one rule behind it: nothing is stored on a server. There is no database to pay for and nothing to run. Contacts, chats, settings, photos and winks live in the visitor's own browser storage, so there is no account and no sign-up, and nothing about you leaves the device.
 
 <table>
   <tr>
@@ -15,7 +15,19 @@ A nostalgic MSN Messenger clone that runs in the browser. The contact list, the 
 
 ## What it is
 
-MSN3898 is the MSN Messenger window, rebuilt for the browser. HTML, CSS and JavaScript, no build step and no framework: serve the folder and it runs. Everything you do stays on the device, in localStorage for contacts, chats and settings, and in IndexedDB for photos, voice clips and stickers, so the app works with the network off. The winks, status icons, brand art and sounds are plain files under `assets/`.
+MSN3898 is the MSN Messenger window, rebuilt for the browser. HTML, CSS and JavaScript, no build step and no framework: serve the folder and it runs. The winks, status icons, brand art and sounds are plain files under `assets/`.
+
+## Nothing leaves the device
+
+The app is a folder of static files with no backend behind it, and all of its state is in your own browser:
+
+- contacts, conversations, settings and unread counts in localStorage
+- photos, voice clips and stickers in IndexedDB
+- nothing in a database, because there is no database
+
+No account, no sign-up, no profile on a server, and nothing you write is sent anywhere. Signing in asks for an e-mail address and a password only because the original sign-in screen did; neither is checked or stored, and the address is just a label for the profile on that device. Clearing the site data removes everything, and there is a "Reset demo data" button that does exactly that.
+
+The only thing the host of this page records is that a visit happened, by country and referrer, with no cookies and no identifier of any kind.
 
 ## What is in it
 
@@ -26,21 +38,28 @@ MSN3898 is the MSN Messenger window, rebuilt for the browser. HTML, CSS and Java
 - **Stickers.** The picture panel in the conversation, with the built-in sticker set and the theme packs.
 - **Emoticons.** The classic set with its text shortcuts, from the picker or typed straight into a message.
 - **Sounds.** Message, nudge and sign-in sounds, generated in the browser unless a file named after the sound is dropped into `assets/sounds/`.
-- **Games.** Tic-Tac-Toe, Rock Paper Scissors, Memory Match and Snake, played inside the conversation window, and the two-player ones over a live channel when both sides are signed in.
+- **Games.** Tic-Tac-Toe, Rock Paper Scissors, Memory Match and Snake, played inside the conversation window.
 - **Chat rooms.** Group conversations, created from the contact list or joined with an invite code.
-- **PWA install.** A manifest and a service worker, so the app installs to the home screen and opens offline after the first visit.
+- **PWA install.** A manifest and a service worker, so it installs to the home screen and opens offline after the first visit.
 
-## Demo mode and online mode
+## Online mode, optional and off by default
 
-Demo mode is the default. Sign in with any e-mail address and any password. Everything stays on the device: no account is created and nothing is sent anywhere. The bots in the contact list reply on their own so the window has something in it.
+Online mode is the only part that ever talks to a network, and it stays off unless someone fills in their own Supabase project. There is no backend run for visitors.
 
-Online mode needs a Supabase project. Put its URL and publishable (anon) key in `config.js`:
+Put a Supabase URL and publishable (anon) key in `config.js`:
 
 ```js
 window.MSN_CONFIG = { supabaseUrl: 'https://YOUR-PROJECT.supabase.co', supabaseAnonKey: 'YOUR-PUBLISHABLE-KEY' };
 ```
 
-With both values set, e-mail and password sign-in goes through Supabase, friends and messages live in its tables, presence and the live games use its realtime channels, and push notifications go through its edge function. Leave either value empty and the app falls back to demo mode. Only the publishable key belongs in a browser; a secret or service_role key must never be put there.
+With both values set, e-mail and password sign-in goes through that project, friends and messages live in its tables, presence and the live games use its realtime channels, and push notifications go through its edge function. Leave either value empty, which is how it ships, and the app stays local. Only the publishable key belongs in a browser; a secret or service_role key must never be put there.
+
+## Install it on your phone
+
+It installs like any other web app, but you have to use the browser's own menu, not a link on the page.
+
+- **iPhone and iPad, in Safari:** tap the Share button, then **Add to Home Screen**, then **Add**. It only works from Safari; Chrome on iOS cannot install it.
+- **Android, in Chrome:** open the three-dot menu, then **Install app** (on some versions **Add to Home screen**), then **Install**.
 
 ## Running it locally
 
@@ -66,7 +85,7 @@ multiplayer.js        live two-player games over Supabase realtime
 newyear.js            the seasonal banner
 art.js                the drawn art: buddies, logo, stock display pictures
 emoticons.js          the emoticon set
-config.js             Supabase URL and publishable key; empty means demo mode
+config.js             Supabase URL and publishable key; empty means local only
 sw.js                 service worker: offline cache and notifications
 manifest.webmanifest  PWA manifest
 privacy.html          privacy page
