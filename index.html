@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a56e0">
+<title>MSN3898</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/brand/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="classic" data-layout="classic">
+<div id="phone">
+  <div id="toast" class="toast" hidden></div>
+  <div id="fx" aria-hidden="true"></div>
+
+  <!-- Sign in -->
+  <section id="s-signin" class="screen active">
+    <div class="xp-title"><img src="assets/brand/icon.png" class="xp-ico" alt=""><span>MSN3898 Messenger</span><div class="xp-btns"><b class="min"></b><b class="max"></b><b class="close"></b></div></div>
+    <div class="xp-menu"><button>File</button><button>Contacts</button><button>Actions</button><button>Tools</button><button>Help</button></div>
+    <div class="signin-bg">
+      <div class="si-brand"><i class="si-back">‹</i><span class="brand-mark"><img src="assets/brand/butterfly.png" alt="MSN3898"><small>3898</small></span> <b>Messenger</b></div>
+      <div class="si-ghost" id="si-ghost" aria-hidden="true"></div>
+      <form id="signin-form" class="si-form">
+        <div class="si-avatar" id="si-avatar" aria-hidden="true"></div>
+        <label class="si-l">E-mail address:
+          <span class="si-combo"><input id="in-email" type="text" inputmode="email" autocomplete="off" placeholder="name@example.com"><b>▾</b></span></label>
+        <label class="si-l">Password:
+          <input id="in-pass" type="password" autocomplete="off" placeholder="any password (demo)"></label>
+        <label class="si-status">Status: <select id="in-status"><option value="online">Online</option><option value="away">Away</option><option value="busy">Busy</option><option value="offline">Appear Offline</option></select></label>
+        <label class="si-chk"><input type="checkbox" id="in-rem"> Remember Me</label>
+        <label class="si-chk"><input type="checkbox" id="in-rempw" disabled> Remember my Password <small>(not stored in demo)</small></label>
+        <label class="si-chk"><input type="checkbox" id="in-auto"> Sign me in automatically</label>
+        <button class="si-btn" type="submit">Sign In</button>
+      </form>
+      <div class="si-links"><a href="#" id="lnk-forgot">Forgot your password?</a><span><a href="#" id="lnk-status">Service Status</a><a href="#" id="lnk-new">Get a new account</a></span></div>
+      <div class="si-foot"><img src="assets/brand/icon.png" alt="" width="16" height="16"> MSN3898 Network</div>
+    </div>
+  </section>
+
+  <!-- Contact list -->
+  <section id="s-list" class="screen">
+    <div class="xp-title"><img src="assets/brand/icon.png" class="xp-ico" alt=""><span>MSN3898</span><div class="xp-btns"><b class="min"></b><b class="max"></b><b class="close" id="list-close"></b></div></div>
+    <div class="xp-menu"><button data-m="file">File</button><button data-m="contacts">Contacts</button><button data-m="actions">Actions</button><button data-m="tools">Tools</button><button data-m="help">Help</button></div>
+    <div class="hdr">
+      <button id="my-dp" class="pic-frame" aria-label="Change status"></button>
+      <div class="hdr-text">
+        <div class="me-row"><b id="my-name"></b> <button id="my-status-btn" class="status-link"><span></span> ▾</button></div>
+        <input id="my-msg" maxlength="120" placeholder="‹Type a personal message›" aria-label="Personal message">
+        <div class="hdr-links"><span>✉ (<span id="inbox-n">0</span>)</span><span id="lnk-photos">🖼 My Space</span><span id="lnk-today">⭐ Today</span></div>
+      </div>
+    </div>
+    <div class="lbody">
+      <nav class="strip" id="strip">
+        <button data-tab="contacts" class="on" aria-label="Contacts"></button>
+        <button data-tab="groups" aria-label="Groups"></button>
+        <button data-tab="capsules" aria-label="Time capsules"></button>
+        <button data-tab="packs" aria-label="Packs"></button>
+        <button data-tab="settings" aria-label="Settings"></button>
+      </nav>
+      <div class="lwrap">
+        <div id="groups" class="groups"></div>
+        <div id="capsules" class="capsules" hidden></div>
+      </div>
+    </div>
+    <div class="addbar"><button id="add-contact" class="addlink">＋ Add a Contact</button></div>
+    <div class="searchbar"><input id="search" type="search" placeholder="Search contacts…"><button class="srch" type="button" id="srch-btn">Search ▾</button></div>
+  </section>
+
+  <!-- Chat -->
+  <section id="s-chat" class="screen">
+    <div class="xp-title"><img src="assets/brand/icon.png" class="xp-ico" alt=""><span id="chat-title">Conversation</span><div class="xp-btns"><b class="min"></b><b class="max"></b><b class="close" id="back" role="button" aria-label="Close conversation"></b></div></div>
+    <div class="xp-menu"><button data-m="file">File</button><button data-m="edit">Edit</button><button data-m="actions">Actions</button><button data-m="tools">Tools</button><button data-m="help">Help</button></div>
+    <div class="toolbar" id="toolbar"></div>
+    <div class="chat-main">
+      <div class="chat-col">
+        <div class="to-bar"><span class="to-txt">To: <b id="chat-to"></b> <span id="chat-st" class="to-st"></span></span><button id="chat-contacts" class="cc-btn" type="button" aria-label="Open contacts">👥 <b id="cc-n">0/0</b><i id="cc-badge" hidden></i></button></div>
+        <div id="chat-pm" class="pmq to-pm" hidden></div>
+        <div id="chat-wrap">
+          <div id="log" class="log" role="log" aria-live="polite"></div>
+          <div id="typing" class="typing" hidden></div>
+        </div>
+      </div>
+      <aside class="pics" id="pics">
+        <div class="pic-box"><div class="pic-frame" id="pic-them"></div><i>▾</i></div>
+        <div class="pic-box"><div class="pic-frame" id="pic-me"></div><i>▾</i></div>
+      </aside>
+      <button id="pics-toggle" class="pics-toggle" aria-label="Hide pictures">▸</button>
+    </div>
+    <div id="emo-panel" class="panel" hidden></div>
+    <div id="wink-panel" class="panel winks" hidden></div>
+    <div id="stk-panel" class="panel" hidden></div>
+    <form id="composer" class="composer">
+      <div class="ctools">
+        <button type="button" id="btn-font" class="ct" title="Name colour"><b>A</b></button>
+        <button type="button" id="btn-emo" class="ct" title="Emoticons"><span class="emo" id="emo-ico"></span><i>▾</i></button>
+        <button type="button" id="btn-stk" class="ct" title="Stickers"><span class="emo" id="stk-ico"></span><i>▾</i></button>
+        <button type="button" id="btn-voice" class="ct" title="Voice clip">🎙 <small>Voice Clip</small></button>
+        <button type="button" id="btn-wink" class="ct" title="Winks"><span class="emo" id="wink-ico"></span><i>▾</i></button>
+        <button type="button" id="btn-bg" class="ct" title="Backgrounds">🖼<i>▾</i></button>
+        <button type="button" id="btn-gift" class="ct" title="Packs"><span class="emo" id="gift-ico"></span><i>▾</i></button>
+        <button type="button" id="btn-nudge" class="ct nudge" title="Nudge">📳</button>
+        <button type="button" id="btn-capsule" class="ct" title="Time capsule">⏳</button>
+      </div>
+      <div class="cbody">
+        <textarea id="msg" rows="2" placeholder="Type a message…" aria-label="Message"></textarea>
+        <div class="cbtns"><button class="xbtn" type="submit">Send</button><button class="xbtn" type="button" id="btn-search">Search</button></div>
+      </div>
+    </form>
+    <div class="statusbar" id="statusbar">Click for new emoticons and theme packs</div>
+  </section>
+
+  <!-- Settings -->
+  <section id="s-settings" class="screen">
+    <div class="xp-title"><img src="assets/brand/icon.png" class="xp-ico" alt=""><span>Options</span><div class="xp-btns"><b class="min"></b><b class="max"></b><b class="close" id="settings-back" role="button" aria-label="Close"></b></div></div>
+    <div class="settings">
+      <label>Display name<input id="set-name" maxlength="20"></label>
+      <label>Theme
+        <select id="set-theme"><option value="classic">MSN Blue (2005)</option><option value="silver">Silver</option><option value="glass">Glass</option><option value="dark">Dark</option></select>
+      </label>
+      <label>Layout
+        <select id="set-layout"><option value="classic">Classic (name : text)</option><option value="modern">Modern (bubbles)</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="set-sound"> Sounds</label>
+      <label class="chk"><input type="checkbox" id="set-vib"> Vibration</label>
+      <label class="chk"><input type="checkbox" id="set-toast"> Sign-in notifications (a friend comes online)</label>
+      <label class="chk"><input type="checkbox" id="set-push"> Message notifications, even when the app is closed</label>
+      <p class="fine" id="push-info"></p>
+      <button id="push-test" class="gbtn alt" type="button">Send a test notification</button>
+      <label class="chk"><input type="checkbox" id="set-nowplaying"> Show "now playing" status</label>
+      <label class="chk"><input type="checkbox" id="set-read"> Show read receipts</label>
+      <button id="signout" class="gbtn alt" type="button">Sign out</button>
+      <button id="reset" class="gbtn alt" type="button">Reset demo data</button>
+      <p class="fine">All art is original and redrawn. See ASSETS_LICENSES.md.</p>
+    </div>
+  </section>
+
+  <div id="popup" class="popup" hidden></div>
+  <div id="signing" class="signing" hidden><div class="brand-mark big"><img src="assets/brand/butterfly.png" alt=""><small>3898</small></div><div class="sg-fig"></div></div>
+  <div id="dp-dlg" class="modal" hidden><div class="dlg">
+    <div class="xp-title"><span>My Display Picture</span></div>
+    <p class="dlg-t">Select a picture to represent you that others will see in message conversations:</p>
+    <div id="dp-list" class="dp-list"></div>
+    <div class="dlg-b"><button type="button" class="xbtn" id="dp-browse">Browse…</button><span class="sp"></span><button type="button" class="xbtn" id="dp-ok">OK</button><button type="button" class="xbtn" id="dp-cancel">Cancel</button></div>
+  </div></div>
+  <div id="stk-dlg" class="modal" hidden><div class="dlg">
+    <div class="xp-title"><span>New Sticker</span></div>
+    <div class="dlg-f">
+      <label>Name<input id="stk-name" maxlength="16" placeholder="e.g. Mic drop"></label>
+      <label>Picture (PNG, GIF, WebP, JPG)<input type="file" id="stk-img" accept="image/*"></label>
+      <label>Sound (optional, MP3/WAV/OGG)<input type="file" id="stk-snd" accept="audio/*"></label>
+      <div id="stk-prev" class="stk-prev"></div>
+    </div>
+    <div class="dlg-b"><span class="sp"></span><button type="button" class="xbtn" id="stk-save">Save</button><button type="button" class="xbtn" id="stk-cancel">Cancel</button></div>
+  </div></div>
+  <input type="file" id="file-in" accept="image/*" hidden>
+  <div id="menu" class="menu" hidden></div>
+</div>
+<script src="emoticons.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="config.js"></script>
+<script src="features.js"></script>
+<script src="more.js"></script>
+<script src="games.js"></script><script src="online.js"></script><script src="multiplayer.js"></script><script src="newyear.js"></script>
+</body>
+</html>
