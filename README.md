@@ -2,7 +2,7 @@
 
 Live demo: https://msn3898.challenger-hero.workers.dev/
 
-A nostalgic MSN Messenger clone that runs in the browser, with one rule behind it: nothing is stored on a server. There is no database to pay for and nothing to run. Contacts, chats, settings, photos and winks live in the visitor's own browser storage, so there is no account and no sign-up, and nothing about you leaves the device.
+A nostalgic MSN Messenger clone that runs in the browser, with one rule behind it: nothing is stored on a server. There is no database to pay for and nothing to run. Contacts, chats, settings, photos and winks live in the visitor's own browser storage, so there is no account, no sign-up, and nothing you write is kept anywhere but your own device.
 
 <table>
   <tr>
@@ -17,17 +17,16 @@ A nostalgic MSN Messenger clone that runs in the browser, with one rule behind i
 
 MSN3898 is the MSN Messenger window, rebuilt for the browser. HTML, CSS and JavaScript, no build step and no framework: serve the folder and it runs. The winks, status icons, brand art and sounds are plain files under `assets/`.
 
-## Nothing leaves the device
+## Privacy: what stays on the device
 
-The app is a folder of static files with no backend behind it, and all of its state is in your own browser:
+There is no backend behind this app. No server, no database, no account, and nothing about how you use it is stored on anyone else's machine. Contacts, conversations, settings and unread counts live in localStorage; photos, voice clips and stickers live in IndexedDB. The e-mail address and password on the sign-in screen are not checked and not stored either: the app takes the part before the @ as a display name, clears the password box, and keeps the address only as a label for the profile on that device. Clearing the site data removes everything, and the "Reset demo data" button does the same thing.
 
-- contacts, conversations, settings and unread counts in localStorage
-- photos, voice clips and stickers in IndexedDB
-- nothing in a database, because there is no database
+Two things the app sends out, and only when you ask for them:
 
-No account, no sign-up, no profile on a server, and nothing you write is sent anywhere. Signing in asks for an e-mail address and a password only because the original sign-in screen did; neither is checked or stored, and the address is just a label for the profile on that device. Clearing the site data removes everything, and there is a "Reset demo data" button that does exactly that.
+- **A search in Games.** The text you search for goes to Wikipedia (en.wikipedia.org) as a query, because that is where the results come from.
+- **The browser inside Games.** A web address you type there is loaded in a frame, and the quick links open Wikipedia, OpenStreetMap, Archive.org or Google.
 
-The only thing the host of this page records is that a visit happened, by country and referrer, with no cookies and no identifier of any kind.
+Online mode is the only other part that talks to a network. It needs someone to put their own Supabase project in `config.js`, and it is off in the copy that ships.
 
 ## What is in it
 
